@@ -19,11 +19,11 @@ from sqlalchemy import create_engine, text
 # ---------------------------------------------------------------------------
 
 DB_CONFIG = {
-    "host": "64.227.149.129",
-    "user": "DAuser",
-    "password": "DA@SMPL2026",
-    "database": "WMSLiveDB",
-    "port": 3306,
+    "host": os.getenv("DB_HOST"),
+    "user": os.getenv("DB_USER"),
+    "password": os.getenv("DB_PASSWORD"),
+    "database": os.getenv("DB_NAME"),
+    "port": int(os.getenv("DB_PORT", "3306"))
 }
 
 # The requested output path
