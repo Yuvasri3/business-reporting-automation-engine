@@ -48,6 +48,7 @@ from email import encoders
 import requests
 from google.auth.transport.requests import Request
 from dotenv import load_dotenv
+from encrypt_env import decrypt, getenv_decrypted
 
 load_dotenv()
 
@@ -73,34 +74,34 @@ THREAD_STATE_FILE = os.path.join(BASE_DIR, "report_thread_state.json")
 # Optional: only set this if you send from a registered alias
 # (Gmail Settings > Accounts > "Send mail as"). Leave as None to just use
 # whichever account token.pickle was authenticated with.
-FROM_EMAIL = os.getenv("FROM_EMAIL") or None
+FROM_EMAIL = getenv_decrypted("FROM_EMAIL") or None
 
 TO_EMAILS = [
     email.strip()
-    for email in os.getenv("TO_EMAILS", "").split(",")
+    for email in getenv_decrypted("TO_EMAILS", "").split(",")
     if email.strip()
 ]
 
 CC_EMAILS = [
     email.strip()
-    for email in os.getenv("CC_EMAILS", "").split(",")
+    for email in getenv_decrypted("CC_EMAILS", "").split(",")
     if email.strip()
 ]
 
-SUBJECT_LINE = os.getenv(
+SUBJECT_LINE = getenv_decrypted(
     "SUBJECT_LINE",
     "Daily Retailer Onboarding & Scanned Report Demo Testing"
 )
 
-DRIVE_FOLDER_ID = os.getenv("DRIVE_FOLDER_ID")
+DRIVE_FOLDER_ID = getenv_decrypted("DRIVE_FOLDER_ID")
 
 SHARE_WITH_SPECIFIC_RECIPIENTS = (
-    os.getenv("SHARE_WITH_SPECIFIC_RECIPIENTS", "false").lower()
+    getenv_decrypted("SHARE_WITH_SPECIFIC_RECIPIENTS", "false").lower()
     == "true"
 )
 
 DRIVE_UPLOAD_CHUNK_SIZE = int(
-    os.getenv("DRIVE_UPLOAD_CHUNK_SIZE", str(8 * 1024 * 1024))
+    getenv_decrypted("DRIVE_UPLOAD_CHUNK_SIZE", str(8 * 1024 * 1024))
 )
 
 

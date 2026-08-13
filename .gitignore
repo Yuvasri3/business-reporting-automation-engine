@@ -2,6 +2,8 @@
 .env.*
 !.env.example
 .env.encrypted
+.env.key
+*.key
 
 credentials.json
 token.pickle

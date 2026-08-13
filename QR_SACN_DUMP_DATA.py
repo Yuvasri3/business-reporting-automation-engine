@@ -13,17 +13,21 @@ from urllib.parse import quote_plus
 
 import pandas as pd
 from sqlalchemy import create_engine, text
+from dotenv import load_dotenv
+from encrypt_env import decrypt
+
+load_dotenv()
 
 # ---------------------------------------------------------------------------
 # CONFIGURATION
 # ---------------------------------------------------------------------------
 
 DB_CONFIG = {
-    "host": os.getenv("DB_HOST"),
-    "user": os.getenv("DB_USER"),
-    "password": os.getenv("DB_PASSWORD"),
-    "database": os.getenv("DB_NAME"),
-    "port": int(os.getenv("DB_PORT", "3306"))
+    "host": decrypt(os.getenv("DB_HOST")),
+    "user": decrypt(os.getenv("DB_USER")),
+    "password": decrypt(os.getenv("DB_PASSWORD")),
+    "database": decrypt(os.getenv("DB_NAME")),
+    "port": int(decrypt(os.getenv("DB_PORT", "3306")))
 }
 
 # The requested output path
